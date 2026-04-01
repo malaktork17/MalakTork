@@ -1,0 +1,736 @@
+/* --- Header Style --- */
+header {
+  position: absolute;
+  top: 25px;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  padding: 12px 35px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  direction: rtl;
+  background-color: #06080817;
+  position: fixed;
+  justify-content: space-evenly;
+  width: 64%;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  direction: ltr;
+}
+
+.navbar a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text-light);
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: var(--color-accent);
+}
+
+
+.logo-area h1 {
+  font-size: 26px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+  font-style: italic;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.logo-area h1:hover {
+  filter: drop-shadow(0 0 5px var(--color-accent));
+  transition: 0.3s;
+}
+
+@media (max-width: 992px) {
+  .header-content {
+    width: 90%;
+    justify-content: space-between;
+    padding: 10px 25px;
+  }
+
+  .menu-toggle {
+    display: block !important;
+  }
+
+  .navbar ul {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 48%;
+    background: rgb(23 100 100);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    gap: 15px;
+  }
+  .navbar ul.active {
+    display: flex;
+  }
+
+  .navbar ul li {
+    text-align: center;
+
+    border-bottom: solid 1px;
+
+  }
+  .navbar ul li:hover{
+    margin-left: -34PX;
+  }
+}
+
+/* --- Hero Section (The Main Update) --- */
+.hero {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  /* استبدال url بمسار صورتك الصحيح */
+  background: linear-gradient(rgb(0 0 0 / 36%), rgb(10 51 61 / 62%)), url(img/malak.jpg) no-repeat center center / cover;
+}
+
+.hero-content {
+  text-align: center;
+  z-index: 10;
+}
+
+.hero-text h2 {
+  font-size: clamp(32px, 5vw, 60px);
+  /* حجم خط مرن حسب الشاشة */
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  color: var(--text-white);
+}
+
+.hero-text p {
+  font-size: 18px;
+  color: var(--text-light);
+  margin: 0 auto 40px;
+  max-width: 650px;
+  line-height: 1.6;
+}
+
+/* =================================================
+   LUXURY ADVANCED HERO BUTTONS
+================================================= */
+.hero-btns {
+  display: flex;
+  gap: 30px;
+  /* مسافة أوسع تعطي شعوراً بالفخامة "Luxury Spacing" */
+  justify-content: center;
+  margin-top: 40px;
+  position: relative;
+  z-index: 10;
+}
+
+/* التوهج الخلفي الدرامي للأزرار */
+.hero-btns::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  height: 150px;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.08) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  filter: blur(20px);
+}
+
+/* التصميم الأساسي للأزرار (قاعدة فاخرة) */
+.btn {
+  padding: 16px 45px;
+  border-radius: 4px;
+  /* زوايا شبه حادة (Minimalist) وهي قمة الفخامة الكلاسيكية */
+  font-weight: 500;
+  /* خط أخف قليلاً ليكون أكثر أناقة */
+  font-size: 15px;
+  /* أصغر قليلاً ولكن بمسافات أوسع */
+  text-transform: uppercase;
+  /* للأزرار الإنجليزية، تعطي شكلاً رسمياً */
+  letter-spacing: 1.5px;
+  /* مسافات بين الحروف للأناقة */
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+  /* حركة "السحب" النعمة جداً */
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- الزر الأساسي الماسي (Premium Gradient with Internal Glow) --- */
+.btn-filled {
+  background: linear-gradient(135deg, #608ca9 0%, #00bfa673 100%);
+  color: white;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.2),
+    0 1px 1px rgba(255, 255, 255, 0.1) inset;
+  /* إضاءة داخلية ناعمة */
+}
+
+/* تأثير الإضاءة المتحركة داخل الزر عند الهوفر */
+.btn-filled::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -150%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 80%);
+  opacity: 0;
+  transition: 0.8s ease-in-out;
+  transform: rotate(45deg);
+}
+
+.btn-filled:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(5, 50, 53, 0.377);
+}
+
+.btn-filled:hover::after {
+  left: 100%;
+  opacity: 1;
+}
+
+/* --- الزر الثانوي الفاخر (Ghost Button with Illuminated Border) --- */
+.btn-outline {
+  background: transparent;
+  color: #cbd5e1;
+  border: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  /* إطار داخلي خافت جداً */
+}
+
+/* العنصر الوهمي لإنشاء "توهج الإطار" المتحرك */
+.btn-outline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #00d4ff 0%, #00829d 100%);
+  opacity: 0;
+  transition: all 0.5s ease-in-out;
+  filter: blur(10px);
+  z-index: -1;
+}
+
+.btn-outline:hover {
+  color: #fff;
+  transform: translateY(-5px);
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.3),
+    0 0 0 2px rgba(255, 255, 255, 0.1) inset;
+  /* يبرز الإطار أكثر */
+}
+
+/* عند الهوفر على الزر الثاني، يظهر توهج خلفه */
+.btn-outline:hover::before {
+  opacity: 0.15;
+  filter: blur(25px);
+}
+
+/* التجاوب مع الموبايل (نفس المبدأ ولكن بشكل مكدس) */
+@media (max-width: 768px) {
+  .hero-btns {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+  }
+
+  .hero-btns::before {
+    height: 100px;
+    width: 80%;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+/* =================================================
+   UNIFIED COURSE CARD BUTTONS (Inside .hero-box)
+================================================= */
+
+/* استهداف الزر داخل الكارت فقط */
+.hero-box .btn {
+  width: 100%;
+  background: linear-gradient(135deg, #608ca9 0%, #00bfa673 100%);
+  color: white;
+  padding: 12px;
+  border-radius: 4px;
+  /* متناسق مع ستايل منصتك */
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* تأثير الهوفر الموحد لكل أزرار الكروت */
+.hero-box .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 191, 166, 0.3);
+  filter: brightness(1.2);
+}
+
+/* تمييز أزرار "Soon" لتبدو مختلفة قليلاً (اختياري) */
+/* إذا أردتِ أن يظل الزر موحداً تماماً، يمكنك حذف الجزء القادم */
+.hero-box .btn:contains("Soon"),
+.hero-box .btn:has(span:contains("Soon")) {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* =================================================
+HERO
+================================================= */
+.hero {
+  position: relative;
+  height: 650px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.hero-img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.65);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(10, 20, 40, 0.2), rgba(10, 20, 40, 0.75));
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  margin-top: 80px;
+}
+
+/* =================================================
+COURSES SECTION
+================================================= */
+.courses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  margin: 50px 0;
+}
+
+/* =================================================
+COURSE CARD
+================================================= */
+.hero-box {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  padding: 40px;
+  text-align: center;
+  margin: 12px;
+  flex-grow: 1;
+  flex-basis: 100%;
+  transition: .3s;
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-box:hover {
+  transform: translateY(-6px);
+}
+
+.hero-box img {
+  width: 80%;
+  margin-bottom: 20px;
+}
+
+.hero-box h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-box p {
+  font-size: 16px;
+  color: var(--text-soft);
+  margin-bottom: 20px;
+}
+
+/* =================================================
+HEADINGS
+================================================= */
+.special-heading {
+  font-size: 100px;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: -3px;
+  color: #a5d1bd57;
+}
+
+.special-heading+p {
+  margin-top: -41px;
+  font-size: 20px;
+  text-align: center;
+  color: var(--text-soft);
+}
+
+/* =================================================
+MINDSET MAP
+================================================= */
+.mindset-map {
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.mindset-center {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  width: 260px;
+  height: 260px;
+  margin: 0 auto 60px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 0 60px rgba(79, 209, 197, 0.4);
+}
+
+.mindset-center h2 {
+  font-size: 32px;
+}
+
+.mindset-center p {
+  font-size: 14px;
+  opacity: .8;
+}
+
+.mindset-nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.mind-node {
+  background: var(--glass-bg);
+  border-radius: 18px;
+  padding: 30px 20px;
+  transition: .3s;
+  backdrop-filter: blur(15px);
+}
+
+.mind-node:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+.mind-node i {
+  font-size: 30px;
+  color: var(--color-accent);
+  margin-bottom: 15px;
+}
+
+.mind-node p {
+  color: var(--text-soft);
+}
+
+/* =================================================
+THINKING BLOG
+================================================= */
+.thinking-blog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  margin: 60px 0;
+}
+
+.think-card {
+  background: var(--glass-bg);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  border: 1px solid var(--glass-border);
+  transition: .3s;
+}
+
+.think-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+.situation {
+  margin-bottom: 20px;
+}
+
+.thinking {
+  padding: 15px 18px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.thinking span {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.thinking.wrong {
+  background: rgba(255, 80, 80, 0.12);
+  border-left: 4px solid #ff6b6b;
+}
+
+.thinking.right {
+  background: rgba(63, 175, 142, 0.15);
+  border-left: 4px solid var(--color-primary);
+}
+
+/* =================================================
+   MODERN MINIMALIST FOOTER
+================================================= */
+.footer {
+  background: #080e16;
+  /* لون داكن جداً وأهدأ */
+  padding: 80px 10% 30px;
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+/* إضافة لمسة إضاءة خفيفة خلف الفوتر */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: -150px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(0, 212, 255, 0.05) 0%, transparent 70%);
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1.5fr 0.8fr;
+  gap: 60px;
+  position: relative;
+  z-index: 1;
+  margin: 18px;
+}
+
+/* Logo & Brand */
+.footer-logo {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.footer-logo span {
+  color: var(--color-accent);
+  /* الفيروزي بتاعك */
+  font-weight: 300;
+}
+
+.brand-desc {
+  color: #94a3b8;
+  max-width: 300px;
+  margin-bottom: 25px;
+}
+
+/* Social Icons Style */
+.social-glow-links {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5e1;
+  transition: all 0.4s ease;
+}
+
+.social-icon:hover {
+  background: var(--color-accent);
+  color: #fff;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2);
+}
+
+/* Vision & Mission Styling */
+.info-item {
+  margin-bottom: 30px;
+}
+
+.footer-column h3 {
+  color: #fff;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.info-item p {
+  color: #94a3b8;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+/* Links Styling */
+.clean-links {
+  list-style: none;
+  padding: 0;
+}
+
+.clean-links li {
+  margin-bottom: 12px;
+}
+
+.clean-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+.clean-links a:hover {
+  color: var(--color-accent);
+  padding-left: 5px;
+}
+
+/* Copyright */
+.footer-copyright {
+  text-align: center;
+  margin-top: 60px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-copyright p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.footer-copyright span {
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .brand-desc {
+    margin: 0 auto 25px;
+  }
+
+  .social-glow-links {
+    justify-content: center;
+  }
+}
+
+/* =================================================
+RESPONSIVE
+================================================= */
+@media (max-width:768px) {
+  .nav-buttons {
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .contact-btn {
+    display: none;
+  }
+
+  .special-heading {
+    font-size: 60px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-links a {
+    justify-content: center;
+  }
+}
+
+@media (min-width:768px) {
+  .container {
+    width: 750px;
+  }
+
+  .hero-box {
+    flex-basis: calc(50% - 24px);
+  }
+}
+
+@media (min-width:992px) {
+  .container {
+    width: 970px;
+  }
+
+  .hero-box {
+    flex-basis: calc(33.333% - 24px);
+  }
+}
+
+@media (min-width:1200px) {
+  .container {
+    width: 1170px;
+  }
+}
